@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday!!</title>
+  <style>
+    :root{
+      --pink-1:#ffeef8;
+      --pink-2:#ffbfdc;
+      --pink-3:#ff8fcf;
+      --accent:#ff3ba6;
+      --glass: rgba(255,255,255,0.15);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{background:linear-gradient(180deg,var(--pink-1),var(--pink-2));display:flex;align-items:center;justify-content:center;padding:32px}
+
+    .card{
+      width:min(980px,95vw);
+      height:min(640px,86vh);
+      background:linear-gradient(180deg, rgba(255,255,255,0.25), rgba(255,255,255,0.08));
+      border-radius:24px;
+      overflow:hidden;
+      position:relative;
+      box-shadow:0 12px 40px rgba(255,90,180,0.12);
+      border:1px solid rgba(255,255,255,0.18);
+      display:grid;grid-template-columns:1fr 420px;
+    }
+
+    /* Left panel - animated greeting */
+    .left{padding:48px 42px;display:flex;flex-direction:column;gap:18px;align-items:flex-start;justify-content:center}
+    h1{font-size:48px;margin:0;line-height:1;color:var(--accent);text-shadow:0 6px 18px rgba(255,100,180,0.18);transform-origin:left bottom;animation:popIn 0.8s cubic-bezier(.2,.9,.3,1) both}
+    p.lead{font-size:18px;margin:0;color:#6b2b4a;opacity:0.95}
+
+    .button-row{margin-top:12px;display:flex;gap:12px}
+    .btn{padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ff66c2);color:white;border:none;cursor:pointer;font-weight:600;box-shadow:0 8px 20px rgba(255,70,150,0.15);transform:translateY(0);transition:transform .18s ease}
+    .btn:active{transform:translateY(2px)}
+
+    /* Right panel - photo card */
+    .right{background:radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15), transparent 20%), linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;display:flex;align-items:center;justify-content:center}
+    .photo-card{width:360px;height:460px;border-radius:20px;background:linear-gradient(180deg,var(--pink-3),#ffb6de);box-shadow:0 20px 40px rgba(255,90,170,0.15);position:relative;overflow:hidden;border:2px solid rgba(255,255,255,0.12)}
+    .photo-card img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center;animation:photoFloat 6s ease-in-out infinite}
+    .frame{position:absolute;inset:12px;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+    .nameplate{backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));padding:10px 14px;border-radius:999px;margin-bottom:14px;font-weight:700;color:#3b0a24;text-align:center}
+
+    /* Confetti */
+    .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .piece{position:absolute;will-change:transform,opacity}
+
+    /* small decorative bubbles */
+    .bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,0.12);filter:blur(8px);animation:bubbleUp 8s linear infinite}
+
+    /* keyframes */
+    @keyframes photoFloat{0%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-10px) rotate(1.5deg) scale(1.02)}100%{transform:translateY(0) rotate(-1deg) scale(1)}}
+    @keyframes popIn{0%{opacity:0;transform:scale(.85) translateY(12px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+    @keyframes bubbleUp{0%{transform:translateY(100%);opacity:0}10%{opacity:0.7}100%{transform:translateY(-20%);opacity:0}}
+
+    /* responsive */
+    @media (max-width:1024px){
+  .card{grid-template-columns:1fr 360px}
+}
+@media (max-width:880px){
+  body{padding:16px}
+  .card{grid-template-columns:1fr;height:auto;padding-bottom:20px}
+  .right{order:-1;padding:18px}
+  .left{padding:24px}
+  h1{font-size:36px}
+  .photo-card{width:100%;height:420px}
+}
+@media (max-width:480px){
+  h1{font-size:30px}
+  p.lead{font-size:16px}
+  .button-row{flex-direction:column;width:100%}
+  .btn{width:100%}
+  .photo-card{height:360px}
+  .nameplate{font-size:14px}
+}.right{order:-1;padding-top:18px}.left{padding:28px}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="left">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--pink-3),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 8px 20px rgba(255,90,170,0.12)">🎉</div>
+        <div>
+          <div style="font-size:14px;color:#7a2d4a;font-weight:700;letter-spacing:0.5px"></div>
+          <h1 id="greeting">HAPPY Birthday!</h1>
+        </div>
+      </div>
+
+      <p class="lead" id="message">selamat ulang tahunnn pacar akuuu, doa cuma aku yang tau sama tuhann pokonya ayang harus lebih semangat yaa di umur 21 jangan cengengg harus lebih wise okeyy aku selalu support ayang aku sayang kamuuu sayangkuuuuuuuu. Selamat ulang tahunn ya muthiaaa rahmawatiii Note:Maaf sayang hadiah nya telatt</p>
+
+      <div class="button-row">
+        <button class="btn" id="toggleConfetti">Toggle Confetti</button>
+        
+      </div>
+
+      
+    </div>
+
+    <div class="right">
+      <div class="photo-card" id="photoCard">
+        <!-- Replace the src with your photo (keep aspect ratio). -->
+        <img id="photo" src="WhatsApp Image 2025-12-27 at 04.51.48.jpeg" alt="Foto ulang tahun" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'800\'><rect width=\'100%\' height=\'100%\' fill=\'%23ffcfe8\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'24\' fill=\'%23a12f5e\'>Ganti gambar di images/photo.jpg</text></svg>'"/>
+        <div class="frame">
+          <div class="nameplate" id="nameplate">Untuk: Muthia Cantik Rahmawati</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="confetti" id="confetti"></div>
+    <div class="bubble" style="width:220px;height:220px;left:12%;bottom:-30px;animation-duration:12s;opacity:0.25"></div>
+    <div class="bubble" style="width:160px;height:160px;right:8%;bottom:-40px;animation-duration:10s;opacity:0.18"></div>
+  </div>
+
+  <script>
+    // Simple confetti generator
+    const confettiContainer = document.getElementById('confetti');
+    let confettiOn = true;
+
+    function makePiece(){
+      const el = document.createElement('div');
+      el.className = 'piece';
+      const size = Math.random()*14 + 6;
+      el.style.width = size + 'px';
+      el.style.height = (size * (Math.random()*0.6 + 0.6)) + 'px';
+      const colors = ['#fff0f6','#ffd6e7','#ff85c0','#ff6bb5','#ff3ba6','#ffb3d9'];
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.left = (Math.random()*100) + '%';
+      el.style.top = '-10%';
+      el.style.borderRadius = (Math.random()>0.5? '2px' : '50%');
+      el.style.opacity = Math.random()*0.9 + 0.4;
+      el.style.transform = 'translateY(0) rotate(0deg)';
+      el.style.transition = 'transform 3.6s cubic-bezier(.2,.8,.2,1), opacity 1.2s ease-out';
+      confettiContainer.appendChild(el);
+
+      requestAnimationFrame(()=>{
+        const x = (Math.random()*200 - 100);
+        const rot = Math.random()*720 - 360;
+        el.style.transform = `translateY(110vh) translateX(${x}px) rotate(${rot}deg)`;
+      });
+
+      setTimeout(()=>{ el.remove(); },4200 + Math.random()*1200);
+    }
+
+    let confettiTimer;
+    function startConfetti(){
+      stopConfetti();
+      confettiTimer = setInterval(()=>{ for(let i=0;i<6;i++) makePiece(); }, 200);
+    }
+    function stopConfetti(){ if(confettiTimer) clearInterval(confettiTimer); }
+
+    // start by default
+    startConfetti();
+
+    document.getElementById('toggleConfetti').addEventListener('click', ()=>{
+      confettiOn = !confettiOn;
+      if(confettiOn) startConfetti(); else stopConfetti();
+      document.getElementById('toggleConfetti').textContent = confettiOn? 'Toggle Confetti' : 'Turn On Confetti';
+    });
+
+    // Download HTML
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ucapan-ulang-tahun-pink.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Quick URL param customization (e.g. ?name=Rina&greeting=Happy%20Bday&msg=Semoga%20bahagia)
+    const params = new URLSearchParams(location.search);
+    if(params.get('name')) document.getElementById('nameplate').textContent = 'Untuk: ' + decodeURIComponent(params.get('name'));
+    if(params.get('greeting')) document.getElementById('greeting').textContent = decodeURIComponent(params.get('greeting'));
+    if(params.get('msg')) document.getElementById('message').textContent = decodeURIComponent(params.get('msg'));
+
+  </script>
+</body>
+</html>
